@@ -1,10 +1,6 @@
-import React from 'react'
-
-type Props = {}
-
-const NotFound = (props: Props) => {
+const NotFound = () => {
   return (
-    <div>Page 404</div>
+    <main className='container'>Page 404</main>
   )
 }
 

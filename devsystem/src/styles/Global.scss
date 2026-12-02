@@ -1,13 +1,18 @@
+@use "./Abstracts/variables" as *;
+
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
 body {
     font-family: Arial, Helvetica, sans-serif;
+    background-color: $background-color;
+    color: $text-color;
 }
 
 .container {
-    max-width: 1200px;
+    max-width: $container-width;
     margin: 0 auto;
 }

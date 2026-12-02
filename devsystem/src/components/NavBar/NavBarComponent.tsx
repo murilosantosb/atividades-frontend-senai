@@ -1,14 +1,24 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { useAuth } from '../../context/AuthContext'
+import '../../styles/NavBar.scss'
 
-type Props = {}
+const NavBarComponent = () => {
+  const { logado, setLogado } = useAuth()
+  const navigate = useNavigate()
 
-const NavBarComponent = (props: Props) => {
+  function sair() {
+    setLogado(false)
+    navigate('/', { replace: true })
+  }
+
   return (
     <nav>
-        <section>
-            <Link to="/">Login</Link>
+        <section className='container'>
+            {!logado && <Link to="/">Login</Link>}
+            {logado && <Link to="/homeLogado">Home</Link>}
+            {logado && <Link to="/pessoas">Pessoas</Link>}
             <Link to="/sobre">Sobre</Link>
+            {logado && <button className="btn-sair" type="button" onClick={sair}>Sair</button>}
         </section>
     </nav>
   )
